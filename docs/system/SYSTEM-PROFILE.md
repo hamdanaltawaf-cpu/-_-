@@ -1218,3 +1218,18 @@ $result = $searcher.Search("IsInstalled=0 and IsHidden=0")
 التحقق من مسار My Workspace وحدوده أولاً. لا تفتح مجلد المستخدم أو كامل القرص. بعد التأكد، نفّذ اختباراً واحداً بسيطاً وغير حساس مع إبقاء Change files وInspect apps وControl apps على Ask first. لا تقِس الأداء إلا أثناء اختبار فعلي، ولا تربط Chrome أو تضف أدوات دون حاجة.
 
 المرجع التفصيلي: docs/projects/WINDOWS-COMPUTER-USE-AGENT.md.
+
+
+## تحديث حالة Interpreter Workstation — 2026-12-16
+
+- التطبيق v0.2.281 مثبت ويعمل، وتسجيل الدخول إلى ChatGPT ناجح.
+- Workspace: `C:\Users\USER\Documents\My Workspace` ويحتوي `Demos` و`Interpreter-Test` و`Notes` و`Welcome.md`.
+- الصلاحيات الحالية: View files = Anywhere؛ Change files = Ask first؛ Inspect apps = Ask first؛ Control apps = Ask first؛ Network = On؛ Auto-install tools = Off؛ Local servers = Off؛ لا توجد App rules.
+- تم توسيع View files من Current folder إلى Anywhere بموافقة المستخدم بعد خطأ Windows sandbox الذي طلب effective root read. هذا يتيح قراءة أوسع للملفات ويزيد أثر الخصوصية؛ لا يعني صلاحية كتابة شاملة أو Administrator. أعد تقييمه لاحقاً إن لم تعد هناك حاجة، ولا تغيّره دون موافقة.
+- اختبارات ناجحة: استعراض Workspace؛ إنشاء ملف نصي تجريبي وقراءة محتواه المطابق؛ اكتشاف التطبيقات المفتوحة عبر list_apps (Notepad وExplorer وChrome وBrave وmsedgewebview2 وTextInputHost).
+- get_app_state نجح في بعض المحاولات، لكن لا توجد نتيجة موثقة هنا تثبت أن Notepad كان النافذة النشطة.
+- بعض أوامر CLI تعثرت بسبب تنسيق الاقتباس/المسار عند استدعاء interpreter-app.cmd؛ ملفات cmd/ps1/cjs موجودة، ونجاحات get_app_state تمنع تعميم أن CLI معطل.
+- لا توجد بعد نتيجة ناجحة لاختبار التحكم الفعلي بالفأرة أو لوحة المفاتيح. لا تعتبر اكتشاف التطبيقات أو قراءة الحالة دليلاً على التحكم.
+- لم تُربط إضافة Chrome، ولم تُفعّل Plugins أو Local servers.
+- لم تُرفع سجلات الجلسات الخام أو أي رموز اتصال/أسرار.
+- نقطة التوقف: مراجعة طلب الإذن الذي سيظهر لاختبار Notepad. لا نقر أو كتابة أو ضغط مفاتيح حتى يوضح Interpreter نوع الإذن والفعل المحدد ويوافق المستخدم صراحة.
