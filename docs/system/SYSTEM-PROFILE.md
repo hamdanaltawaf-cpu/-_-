@@ -1252,3 +1252,16 @@ $result = $searcher.Search("IsInstalled=0 and IsHidden=0")
 
 الأمان: أبقِ Control apps = Ask first. لا تستخدم Always allow، ولا ترفع سجلات الجلسات الخام أو tokens أو أسرار الاتصال.
 
+
+
+## Interpreter Workstation — حالة تكامل Brave Browser والتوقف — 2026-12-16
+
+- فحص Interpreter أظهر Brave كـ Detected فقط، دون اتصال نافذة/تبويب نشط؛ لذلك لم تُقرأ حالة النافذة أو عناصر الصفحة.
+- هذا منفصل عن نجاح list_apps السابق في اكتشاف تطبيق Brave ضمن تطبيقات سطح المكتب.
+- الإضافة المحتملة: **Interpreter Chrome Extension**؛ المصدر الرسمي https://github.com/openinterpreter/interpreter-extension، والتوزيع المشار إليه عبر Chrome Web Store.
+- مستودع الإضافة يصف استخدام chrome.debugger وPlaywright API للتعامل مع الصفحات، مع تفعيل التبويب يدوياً عبر أيقونة الإضافة ومرحّل محلي على localhost:19988. إذن debugger قوي وليس إذن قراءة فقط.
+- Brave مبني على Chromium، لكن توافق الإضافة مع بيئة المستخدم لم يُختبر ولا يُفترض.
+- سياسة Workstation للقراءة فقط منفصلة عن صلاحيات الإضافة؛ لم يثبت اختبارياً أنها تمنع جميع إمكانات التغيير التي توفرها الإضافة.
+- المستخدم لم يثبت الإضافة، ولم يفتح روابط منها، ولم يمنح إذن Debugger، ولم يربط تبويباً، ولم يغير إعدادات.
+- **الحالة:** Browser Integration غير متصل وغير مختبر. أُوقفت الاختبارات بطلب المستخدم بتاريخ 2026-12-16. لا تتابع التثبيت أو أي تغيير دون طلب جديد صريح.
+- المراجع: https://github.com/openinterpreter/interpreter-extension ، https://chromewebstore.google.com/detail/interpreter-chrome-extens/bboaaphdpllilofamfpommlbafpellnb ، https://chromium.googlesource.com/chromium/src/+/main/extensions/docs/security_faq.md
