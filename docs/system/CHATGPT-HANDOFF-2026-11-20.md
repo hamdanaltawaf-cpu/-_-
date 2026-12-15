@@ -262,3 +262,15 @@
 
 الخطوة التالية: اختيار قدرة واحدة تالية لاختبارها وتوثيقها، مع تجنب الفحوصات العامة المتكررة. لا ترفع سجلات خام أو tokens.
 
+
+
+## نقطة التوقف — Interpreter Workstation / Brave Browser — 2026-12-16
+
+- Brave ظهر في فحص Interpreter كـ Detected فقط، وليس Connected؛ لم تتوفر قراءة حالة نافذة أو عناصر صفحة.
+- اكتشاف Brave عبر Desktop list_apps سابقاً لا يعني أن Browser Integration متصل.
+- الإضافة المحتملة: Interpreter Chrome Extension، مستودعها https://github.com/openinterpreter/interpreter-extension. تستخدم chrome.debugger وتتيح إمكانات Playwright للتفاعل؛ ليست قراءة فقط.
+- سياسة Read-only في Workstation منفصلة عن صلاحية الإضافة، ولم يثبت أنها تعطل كل مسارات التحكم.
+- لم يحدث تثبيت أو منح Debugger أو ربط تبويب أو تغيير إعدادات.
+- المستخدم طلب التوقف. لا تستأنف أي فحص أو تثبيت إلا بطلب جديد صريح.
+
+التفاصيل في docs/projects/WINDOWS-COMPUTER-USE-AGENT.md.
