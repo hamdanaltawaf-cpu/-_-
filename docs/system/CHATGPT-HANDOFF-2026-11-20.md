@@ -195,3 +195,16 @@
 - بعد التثبيت: Workspace تجريبي محدود، سياسة موافقات Ask، ثم اختبار Notepad فقط. لا تستخدم صلاحيات Administrator ولا تختبر على حسابات أو ملفات شخصية.
 - مراجع الخصوصية/الأمان والنماذج: https://www.openinterpreter.com/docs/desktop/faq ، https://www.openinterpreter.com/docs/desktop/workspaces ، https://www.openinterpreter.com/docs/desktop/approvals ، https://www.openinterpreter.com/docs/desktop/models.
 
+
+
+### تحقق المثبّت المحلي — 2026-12-15
+
+أكد المستخدم تنزيل `Interpreter-win-x64-0.2.281.exe` وإرسال نتائج الفحص المحلي:
+- الحجم: 446.78 MB.
+- SHA-256: `8E8BD7AAF22BC165B12E3CD485FC0E26ABFC79EB47A91D2D8D46289FA70716CD`؛ `HashMatch=True` ومطابق للقيمة المنشورة.
+- Authenticode: `Valid`.
+- الموقّع: `CN=OPEN INTERPRETER INC., O=OPEN INTERPRETER INC.`.
+- النتيجة: اجتاز الملف فحص تطابق البصمة وصحة التوقيع. هذه الفحوص لا تعني ضمان خلو البرنامج من كل المخاطر.
+- **لم يبدأ التثبيت بعد**؛ لا تسجله كبرنامج مثبت. الخطوة التالية مراجعة خيارات المثبّت وتشغيله دون صلاحيات مسؤول ما لم تظهر ضرورة مبررة، ثم إنشاء Workspace تجريبي محدود وضبط الموافقات على Ask.
+
+التفاصيل في `docs/projects/WINDOWS-COMPUTER-USE-AGENT.md`.
