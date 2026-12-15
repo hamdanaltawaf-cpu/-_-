@@ -229,3 +229,23 @@
 التحقق من مسار My Workspace وحدوده أولاً. لا تفتح مجلد المستخدم أو كامل القرص. بعد التأكد، نفّذ اختباراً واحداً بسيطاً وغير حساس مع إبقاء Change files وInspect apps وControl apps على Ask first. لا تقِس الأداء إلا أثناء اختبار فعلي، ولا تربط Chrome أو تضف أدوات دون حاجة.
 
 المرجع التفصيلي: docs/projects/WINDOWS-COMPUTER-USE-AGENT.md.
+
+
+## تسليم محدث — Interpreter Workstation — 2026-12-16
+
+آخر تحديث للاختبارات: Workspace والملفات واكتشاف التطبيقات نجحت؛ التحكم الفعلي لم يُختبر/يُحسم.
+
+### الحالة
+- View files = Anywhere (بموافقة المستخدم، بعد خطأ Windows sandbox المتعلق بقراءة root).
+- Change files = Ask first؛ Inspect apps = Ask first؛ Control apps = Ask first.
+- Network = On؛ Auto-install tools = Off؛ Local servers = Off.
+- Workspace: `C:\Users\USER\Documents\My Workspace`.
+- إنشاء وقراءة `Interpreter-Test\test.txt` نجحا.
+- `list_apps` اكتشف Notepad وExplorer وChrome وBrave وmsedgewebview2 وTextInputHost.
+- `get_app_state` نجح في بعض المحاولات، دون توثيق النتيجة التفصيلية لحالة Notepad.
+- بعض أوامر CLI فشلت بسبب تنسيق الاقتباس/المسار؛ ملفات التشغيل موجودة، فلا تعمم أن CLI معطل.
+- لم يثبت التحكم الفعلي في نافذة أو استخدام الفأرة/الكيبورد.
+- لا ترفع logs الخام ولا أي tokens أو أسرار اتصال.
+
+### الخطوة التالية
+انتظار رد Interpreter على طلب فحص Notepad دون تنفيذ نقر أو كتابة أو ضغط مفاتيح. راجع أي بطاقة إذن ونطاقها قبل الموافقة. لا تنفذ اختبار تحكم إلا بعد تحديد الفعل المطلوب وموافقة المستخدم الصريحة.
