@@ -176,3 +176,22 @@
 
 المرجع التفصيلي: `docs/system/SYSTEM-PROFILE.md`، قسم إزالة Docker بتاريخ 2026-11-30.
 
+
+
+## أحدث متابعة — مشروع التحكم بواجهة Windows (2026-12-15)
+
+- اختير **Interpreter Workstation** من Open Interpreter ليكون أول تطبيق يُختبر للتحكم الفعلي بواجهة Windows. هذا هو الاسم الرسمي للتطبيق الرسومي؛ لا تخلطه مع Open Interpreter CLI.
+- ملف المشروع التفصيلي: `docs/projects/WINDOWS-COMPUTER-USE-AGENT.md`.
+- المستودع الرسمي: https://github.com/openinterpreter/interpreter-workstation
+- توثيق Desktop: https://www.openinterpreter.com/docs/desktop
+- الإصدار الأحدث الذي تم التحقق منه في صفحة الإصدارات بتاريخ 2026-12-15: v0.2.281 (تاريخ النشر 2026-12-14).
+- ملف Windows x64: `Interpreter-win-x64-0.2.281.exe`، حجمه المنشور 447 MB.
+- SHA-256 المنشور: `8e8bd7aaf22bc165b12e3cd485fc0e26abfc79eb47a91d2d8d46289fa70716cd`.
+- مصدر Workstation مرخص Apache-2.0. مكونات submodules لها تراخيصها وشروطها المنفصلة.
+- المستخدم لم يؤكد تنزيل الملف؛ لم يُفحص SHA-256 محلياً أو Authenticode، ولم يبدأ التثبيت أو إعداد النموذج أو الاختبار. **لا تسجل التطبيق ضمن البرامج المثبتة.**
+- الجهاز المرجعي: Windows 10 Pro Build 19045، i5-7300U، RAM 8GB. توثيق المنتج يذكر Windows، لكن الحد الأدنى الدقيق للإصدار لم يتحدد من صفحة التثبيت؛ التوافق الفعلي يحتاج تحققاً بعد التنزيل.
+- يمكن ربط التطبيق بنموذج محلي عبر Ollama أو LM Studio دون رسوم API، لكن أداء النماذج المحلية على 8GB غير مضمون. مزودات السحابة قد تتطلب API key وتكلفة.
+- ابدأ بعد التنزيل بفحص SHA-256 وموقّع Authenticode؛ لا تشغّل الملف إذا لم يتطابق أو ظهرت مشكلة توقيع.
+- بعد التثبيت: Workspace تجريبي محدود، سياسة موافقات Ask، ثم اختبار Notepad فقط. لا تستخدم صلاحيات Administrator ولا تختبر على حسابات أو ملفات شخصية.
+- مراجع الخصوصية/الأمان والنماذج: https://www.openinterpreter.com/docs/desktop/faq ، https://www.openinterpreter.com/docs/desktop/workspaces ، https://www.openinterpreter.com/docs/desktop/approvals ، https://www.openinterpreter.com/docs/desktop/models.
+
