@@ -1197,3 +1197,24 @@ $result = $searcher.Search("IsInstalled=0 and IsHidden=0")
 - **لم يبدأ التثبيت بعد**؛ لا تسجله كبرنامج مثبت. الخطوة التالية مراجعة خيارات المثبّت وتشغيله دون صلاحيات مسؤول ما لم تظهر ضرورة مبررة، ثم إنشاء Workspace تجريبي محدود وضبط الموافقات على Ask.
 
 التفاصيل في `docs/projects/WINDOWS-COMPUTER-USE-AGENT.md`.
+
+
+## تسليم محدث — Interpreter Workstation بعد الإعداد الأولي — 2026-12-15
+
+**الحالة الحالية المؤكدة:** Interpreter Workstation v0.2.281 مثبت ويعمل؛ تسجيل الدخول إلى ChatGPT نجح. هذا التحديث يتقدم على المقاطع الأقدم التي تقول إن التثبيت أو الدخول لم يبدأ.
+
+### إعدادات التطبيق التي أبلغ عنها المستخدم
+- General: Experience Advanced؛ Launch at startup Off؛ Language English؛ Review agent edits On؛ Share usage analytics Off؛ Custom Instructions فارغ.
+- Workspace → Permissions: Auto-install tools Off؛ Local servers Off؛ View files Current folder؛ Change files Ask first؛ Inspect apps Ask first؛ Control apps Ask first؛ لا توجد App rules؛ Network On.
+- Accessibility وScreen Recording مُنحتا في معالج الإعداد، ومفتاح Ctrl+Space جاهز.
+- Chrome extension غير مثبتة وغير متصلة؛ ملفات تعريف المتصفح لم تُربط. لم يتم استيراد Plugins/Skills.
+- النموذج المعروض بعد تسجيل الدخول: GPT-6-Luna؛ لم يُختبر تنفيذ مهمة أو تُتحقق حدود النموذج بعد.
+
+### ملاحظة خطأ الدخول 10013
+- فحوص المستخدم كشفت نطاق منافذ TCP مستثنى 1377–1476 يشمل 1455 و1457، وفشل TcpListener على المنفذين. WinNAT كان Running وHyper-V Default Switch بحالة Up؛ WSL لا توجد به توزيعات.
+- بعد تنفيذ المستخدم Restart-Service -Name WinNAT -Force من PowerShell مرتفع الصلاحية، أظهر WinNAT Running، ثم أكد المستخدم نجاح تسجيل الدخول. العلاقة السببية محتملة لكنها غير مثبتة؛ لا تكرر إيقاف/تشغيل WinNAT ولا تغيّر نطاقات المنافذ ما دام الدخول يعمل.
+
+### الخطوة التالية
+التحقق من مسار My Workspace وحدوده أولاً. لا تفتح مجلد المستخدم أو كامل القرص. بعد التأكد، نفّذ اختباراً واحداً بسيطاً وغير حساس مع إبقاء Change files وInspect apps وControl apps على Ask first. لا تقِس الأداء إلا أثناء اختبار فعلي، ولا تربط Chrome أو تضف أدوات دون حاجة.
+
+المرجع التفصيلي: docs/projects/WINDOWS-COMPUTER-USE-AGENT.md.
