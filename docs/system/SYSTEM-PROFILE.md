@@ -1265,3 +1265,28 @@ $result = $searcher.Search("IsInstalled=0 and IsHidden=0")
 - المستخدم لم يثبت الإضافة، ولم يفتح روابط منها، ولم يمنح إذن Debugger، ولم يربط تبويباً، ولم يغير إعدادات.
 - **الحالة:** Browser Integration غير متصل وغير مختبر. أُوقفت الاختبارات بطلب المستخدم بتاريخ 2026-12-16. لا تتابع التثبيت أو أي تغيير دون طلب جديد صريح.
 - المراجع: https://github.com/openinterpreter/interpreter-extension ، https://chromewebstore.google.com/detail/interpreter-chrome-extens/bboaaphdpllilofamfpommlbafpellnb ، https://chromium.googlesource.com/chromium/src/+/main/extensions/docs/security_faq.md
+
+
+## تحقق إضافي من ميزات المحاكاة الافتراضية — 2026-12-16
+
+نتيجة فحص Windows Optional Features باستخدام `Get-WindowsOptionalFeature -Online`:
+
+| الميزة | الحالة |
+|---|---|
+| Microsoft-Windows-Subsystem-Linux | Enabled |
+| VirtualMachinePlatform | Enabled |
+| Microsoft-Hyper-V-All | Enabled |
+| Microsoft-Hyper-V ومكوناته الفرعية (Hypervisor, Services, Management Tools/Clients/PowerShell) | Enabled |
+| Containers | Disabled |
+| Containers-DisposableClientVM | Disabled |
+
+نتيجة `systeminfo.exe`:
+- ظهرت الرسالة: `A hypervisor has been detected`.
+- هذا يؤكد أن Hypervisor يعمل وقت الفحص؛ ولا يثبت وحده وجود آلة افتراضية قيد التشغيل أو استخدام المستخدم لها.
+
+السياق المعروف:
+- لا توجد توزيعات WSL مثبتة بحسب فحص `wsl --list --verbose` السابق.
+- تمكين ميزة WSL وVirtual Machine Platform لا يعني وجود توزيعة Linux أو بيئة Docker مثبتة.
+- لم يتم تغيير أي ميزة أو خدمة أو إعداد في هذا الفحص؛ كانت جميع الأوامر للقراءة فقط.
+
+**قرار الصيانة:** لا تعطّل Hyper-V أو WSL أو VirtualMachinePlatform لمجرد أنها مفعّلة. يُترك التكوين كما هو إلى أن تظهر حاجة عملية محددة، ويُراجع أثره قبل أي تغيير.
