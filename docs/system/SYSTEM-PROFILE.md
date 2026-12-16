@@ -1325,3 +1325,33 @@ $result = $searcher.Search("IsInstalled=0 and IsHidden=0")
 **الإجراء:** لم تُغلق عمليات، ولم تُغيّر إعدادات أو خدمات، ولم تُحذف ملفات. يظل مشروع Interpreter Workstation متوقفاً عن الاختبارات والتغييرات؛ تسجيل ظهوره ضمن لقطة العمليات لا يعني استئناف المشروع.
 
 **الخطوة التالية:** قياس حمل CPU بلقطة قصيرة مستقلة، لأن قراءة CPU السابقة لم تظهر. لا تُكرر جرد التطبيقات أو فحص RAM ما لم تظهر حاجة مبنية على نتيجة جديدة.
+
+
+## إغلاق جولة الفحوصات الأولية — 2026-12-16
+
+أرسل المستخدم النتائج التالية بعد لقطة RAM الأولية؛ جميع الأوامر كانت للقراءة فقط باستثناء فحوص سلامة Windows التي لا تتطلب تغيير إعدادات يدوية:
+
+### CPU والقراءات غير المتاحة
+- `Win32_Processor.LoadPercentage` أعاد 30% في لقطة واحدة على Intel Core i5-7300U @ 2.60GHz. هذه قراءة تقريبية لحظية وليست متوسطاً أو قياساً مستمراً.
+- محاولة أخذ ثلاث قراءات من `Win32_PerfFormattedData_PerfOS_Processor` لم تعرض صفوف نتائج في المخرجات؛ لا توجد سلسلة قياسات CPU.
+- استعلام `Win32_PerfFormattedData_PerfDisk_PhysicalDisk` مع `Name='_Total'` لم يُرجع بيانات. لا يُستنتج من ذلك عطل بالقرص أو أن عدادات الأداء معطلة؛ حالة العدادات غير محسومة.
+
+### التخزين وسلامة Windows
+- `Get-PhysicalDisk` أعاد للقرص `SAMSUNG MZVLB256HAHQ-000L7`: MediaType=SSD، HealthStatus=Healthy، OperationalStatus=OK، Size=256060514304 bytes.
+- `DISM /Online /Cleanup-Image /CheckHealth` اكتمل بنجاح وأعاد: `No component store corruption detected.`
+- `sfc /scannow` اكتمل عند 100% وأعاد: `Windows Resource Protection did not find any integrity violations.`
+- هذه نتائج جيدة لصحة القرص المسجلة لدى Windows ولمخزن المكونات وملفات النظام المحمية؛ لا تمثل اختبار SMART شاملاً للقرص.
+
+### عناصر بدء التشغيل — لقطة 2026-12-16
+أعاد `Win32_StartupCommand` العناصر التالية: OneDriveSetup (مدخلان لخدمتي LOCAL SERVICE وNETWORK SERVICE)، OneDrive، Microsoft Edge Update، BingWallpaperDaemon (مساره إلى UnInstDaemon.exe داخل Temp)، Adobe Acrobat Synchronizer، Microsoft.Lists (OneDrive.Sync.Service.exe)، Chrome AutoLaunch، Lively، Brave AutoLaunch (مسجل تحت اسم GoogleChromeAutoLaunch)، Edge AutoLaunch، SecurityHealth، وCloudflareWARP.
+- لم يتم تعطيل أو تعديل أي عنصر.
+- SecurityHealth ومحدّث Edge يُتركان دون تغيير. OneDrive وCloudflareWARP حسب حاجة المستخدم. Chrome/Brave/Edge AutoLaunch وLively وBing Wallpaper وAdobe Synchronizer خيارات مرتبطة بالاستخدام ويمكن مراجعتها لاحقاً بعد معرفة تفضيلات المستخدم.
+- BingWallpaperDaemon مساره غير معتاد لكونه داخل Temp، لكنه ليس دليلاً كافياً على برمجية ضارة؛ يحتاج تحققاً منفصلاً قبل أي قرار.
+- لا تُمس مدخلات OneDriveSetup أو Microsoft.Lists قبل تحديد اعتماد المزامنة عليها.
+
+### خلاصة الجولة
+- جُمعت نتائج جرد التطبيقات والخدمات وبدء التشغيل سابقاً، ثم قياسات RAM والعمليات، ولقطة CPU واحدة، وحالة SSD، وفحوص DISM وSFC.
+- لا توجد مؤشرات في هذه الجولة على تلف ملفات Windows أو خلل صحي مُبلغ عنه في SSD. هامش RAM كان محدوداً وقت اللقطة (1.36 GB حرة من 7.84 GB)، وكانت قراءة CPU المفردة 30%.
+- عدادات CPU/Disk التفصيلية لم تعطِ نتائج صالحة؛ لا تُعامل على أنها قياسات مؤكدة.
+- **حالة المرحلة:** اكتملت جولة الفحوصات الأولية المتفق عليها، وليست شهادة بأن كل فحص ممكن على الجهاز قد أُجري. ننتقل الآن من التشخيص إلى تحسين الأداء بصورة محافظة، بدءاً بمراجعة OneDrive: هل يستخدمه المستخدم حالياً لمزامنة ملفاته ونسخها احتياطياً؟ لا تغييرات قبل الإجابة والموافقة.
+- لم تُجرَ أي تغييرات على خدمات أو عناصر بدء التشغيل أو إعدادات النظام. مشروع Interpreter Workstation يبقى متوقفاً؛ لا تستأنف اختباره أو تغييره.
