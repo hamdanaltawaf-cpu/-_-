@@ -1476,3 +1476,11 @@ $result = $searcher.Search("IsInstalled=0 and IsHidden=0")
 - قبل الإزالة ظهر أيضاً **Notification Manager for Adobe Creative Cloud** (2.33 MB، Adobe Systems Incorporated)، وهو إدخال منفصل في Apps & features. لم يؤكد المستخدم إزالته؛ يُسجل على أنه **ما زال بحاجة إلى مراجعة** وليس محذوفاً.
 - ملفات التنزيل التي استُخدمت لإزالة Photoshop: أُكد حذف `AdobeCreativeCloudCleanerTool.exe` و`ACCCx6_11_1_1_9.zip`. أما `Creative_Cloud_Set-Up_7k74.exe` فلم يكن موجوداً في Downloads عند الفحص.
 - لم يُجرَ تنظيف لمجلدات Adobe المشتركة أو خدماتها أو سجل Windows في هذه الخطوة.
+
+## إزالة Adobe Notification Client — 2026-12-22
+
+- أكد المستخدم إزالة حزمة Windows AppX **AdobeNotificationClient** من حساب Windows الحالي.
+- بيانات الحزمة قبل الإزالة: `AdobeNotificationClient_6.0.0.1_x86__enpm4xejd91yc`، الناشر Adobe Inc.، الحالة `Ok`، ومسار التثبيت تحت `C:\Program Files\WindowsApps\`.
+- ظهر التطبيق أيضاً في Apps & features باسم **Notification Manager for Adobe Creative Cloud** بحجم 2.33 MB.
+- الإزالة مستندة إلى تأكيد المستخدم؛ لم يُجرَ فحص لاحق مستقل يثبت اختفاء الحزمة.
+- **AdobeUpdateService** لم يُحذف أو يُعطّل، وكذلك لم تُمس بقية خدمات ومكونات Adobe أو المجلدات المشتركة.
