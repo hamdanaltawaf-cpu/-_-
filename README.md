@@ -18,6 +18,7 @@
 | `docs/system/HANDOFF.md` | المهمة الحالية والخطوة التالية فقط |
 | `docs/system/CHANGELOG.md` | السجل التاريخي الوحيد |
 | `docs/system/DESKTOP-INVENTORY.md` | جرد سطح المكتب |
+| `docs/system/PROGRAMMING-ENVIRONMENT.md` | جرد ومراجعة بيئة البرمجة |
 | `templates/` | قوالب الفحص والتنفيذ والجرد |
 | `docs/projects/` | ملفات المشاريع |
 
