@@ -6,7 +6,7 @@
 
 1. اقرأ [AGENTS.md](AGENTS.md) لمعرفة قواعد العمل.
 2. راجع [حالة الجهاز](docs/system/SYSTEM-PROFILE.md).
-3. راجع [ملف التسليم](docs/system/HANDOFF-2026-11-20.md) لمعرفة المهمة الحالية.
+3. راجع [ملف التسليم](docs/system/HANDOFF.md) لمعرفة المهمة الحالية.
 
 ## الملفات الأساسية
 
@@ -14,7 +14,7 @@
 |---|---|
 | `AGENTS.md` | كيف يتصرف مساعد الذكاء الاصطناعي |
 | `docs/system/SYSTEM-PROFILE.md` | الحالة الحالية ومواصفات الجهاز |
-| `docs/system/HANDOFF-2026-11-20.md` | سياق العمل والخطوة التالية |
+| `docs/system/HANDOFF.md` | الحالة الحالية والخطوة التالية |
 | `docs/system/CHANGELOG.md` | سجل التغييرات التاريخي فقط |
 | `docs/projects/` | توثيق المشاريع |
 
