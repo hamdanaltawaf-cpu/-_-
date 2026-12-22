@@ -12,6 +12,7 @@
 | `docs/system/HANDOFF.md` | المهمة الحالية، الحالة اللازمة لفهمها، والخطوة التالية فقط |
 | `docs/system/CHANGELOG.md` | التاريخ: التغييرات والقرارات والفحوصات المنجزة وأدلتها |
 | `docs/system/DESKTOP-INVENTORY.md` | جرد عناصر سطح المكتب ونتائج فحصها وتوصيات مراجعتها |
+| `docs/system/PROGRAMMING-ENVIRONMENT.md` | جرد أدوات البرمجة وإصداراتها ومساراتها وتوصياتها |
 | `templates/` | قوالب العمل المختصرة |
 | `docs/projects/` | توثيق المشاريع |
 
