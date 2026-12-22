@@ -8,7 +8,7 @@
 ## آخر حالة مؤكدة — Adobe
 - Adobe Photoshop 2023 (24.0): أزيل باستخدام Cleaner Tool؛ أزيلت بيانات Photoshop المحددة لاحقاً.
 - Adobe Creative Cloud Desktop: أكد المستخدم إزالته.
-- Adobe Notification Client (AppX 6.0.1): أكد المستخدم حذفه؛ تحقق `Get-AppxPackage -Name AdobeNotificationClient` وأعاد أنه غير مسجل في حساب Windows الحالي.
+- Adobe Notification Client (AppX 6.0.0.1): أكد المستخدم حذفه؛ تحقق `Get-AppxPackage -Name AdobeNotificationClient` وأعاد أنه غير مسجل في حساب Windows الحالي.
 - AdobeUpdateService: ظهر Running/Automatic في آخر فحص؛ لم يُعطّل أو يُحذف.
 - لم تُنظف مجلدات Adobe المشتركة.
 
