@@ -1482,5 +1482,5 @@ $result = $searcher.Search("IsInstalled=0 and IsHidden=0")
 - أكد المستخدم إزالة حزمة Windows AppX **AdobeNotificationClient** من حساب Windows الحالي.
 - بيانات الحزمة قبل الإزالة: `AdobeNotificationClient_6.0.0.1_x86__enpm4xejd91yc`، الناشر Adobe Inc.، الحالة `Ok`، ومسار التثبيت تحت `C:\Program Files\WindowsApps\`.
 - ظهر التطبيق أيضاً في Apps & features باسم **Notification Manager for Adobe Creative Cloud** بحجم 2.33 MB.
-- الإزالة مستندة إلى تأكيد المستخدم؛ لم يُجرَ فحص لاحق مستقل يثبت اختفاء الحزمة.
+- تحقق المستخدم بعد الإزالة باستخدام `Get-AppxPackage -Name AdobeNotificationClient` دون `-AllUsers)، وأعاد الفحص: **الحزمة غير مسجلة في حساب Windows الحالي**. هذا يؤكد إزالة تسجيل الحزمة للحساب الحالي فقط، ولا يثبت حالة ملفاتها أو تسجيلها في ملفات تعريف مستخدمين آخرين.
 - **AdobeUpdateService** لم يُحذف أو يُعطّل، وكذلك لم تُمس بقية خدمات ومكونات Adobe أو المجلدات المشتركة.
